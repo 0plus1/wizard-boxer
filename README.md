@@ -137,6 +137,8 @@ For editing locally and running on a remote GPU machine, set `REMOTE_HOST` and `
 
 The exact pre-Nov-2022 human splits (`splits_v2/`, 751,917 docs including `peS2o` econ/social-science abstracts) and open-weights AI mirrors (`mirrors_v2/`, zero closed-model data) used to train and evaluate `v0.3.1` are published in Parquet format on Hugging Face: **[`brecht18/wizard-boxer-data`](https://huggingface.co/datasets/brecht18/wizard-boxer-data)** (with `manifest.json` and a Parquet-to-JSONL unpack snippet in the Dataset Card).
 
+> **Note:** For apples-to-apples reproduction or evaluation against `v0.3.1`, use the published `splits_v2` files from Hugging Face rather than rebuilding with `01_build_pool.py`. Post-release hygiene fixes in PR `#3` (curly-apostrophe detokenization in `creative` and wrapped Enron headers in `ood`) shift `creative` document IDs from `creative_000523` onward and change split assignments relative to the published `v0.3.1` splits.
+
 The exact **`69,265`** training pairs of `v3_r1_ft` / `v3_r1_bow` (`68,786` for `v3_r0_*` without the `v3_r1_mined_*` files) are produced with `--mask-digits --collapse-whitespace --min-soft-label 0.55` from:
 - **`--train-human` (5 files):** `splits_v2/train.jsonl`, `splits_v2/pes2o_abs_train.jsonl`, `mirrors_v2/round1_mined_human.jsonl`, `mirrors_v2/round2_mined_human.jsonl`, `mirrors_v2/v3_r1_mined_human.jsonl`
 - **`--train-mirrors` (10 files):** `mirrors_v2/round0_fresh.jsonl`, `round0_cont.jsonl`, `round0_edit.jsonl`, `round1_mined_mirrors.jsonl`, `round2_mined_mirrors.jsonl`, `round2_pes2o_abs_fresh.jsonl`, `round2_pes2o_abs_edit.jsonl`, `v3_scholarly_train.jsonl`, `v3_r1_mined_acad_mirrors.jsonl`, `v3_r1_mined_other_mirrors.jsonl`
